@@ -40,7 +40,7 @@ def isle(pencere, mesaj):
         if not pencere.editor.insert_image(resim):
             return False, "Resim eklenemedi."
         _one_getir(pencere)
-        pencere.show_message(f"Resim {kaynak}'dan eklendi (Geri Al ile kaldırabilirsiniz).")
+        pencere.show_message(f"Resim eklendi (kaynak: {kaynak}). Geri Al ile kaldırabilirsiniz.")
         return True, f"Resim Sözcük'e eklendi ({pencere.display_name})."
     if mesaj["komut"] == "ekle" and mesaj.get("tur") == "html":
         try:
@@ -50,7 +50,7 @@ def isle(pencere, mesaj):
         if not pencere.editor.insert_html(html):
             return False, "Eklenecek içerik yok."
         _one_getir(pencere)
-        pencere.show_message(f"Tablo {kaynak}'den eklendi (Geri Al ile kaldırabilirsiniz).")
+        pencere.show_message(f"Tablo eklendi (kaynak: {kaynak}). Geri Al ile kaldırabilirsiniz.")
         return True, f"Tablo Sözcük'e eklendi ({pencere.display_name})."
     return False, "Sözcük bu isteği desteklemiyor."
 
