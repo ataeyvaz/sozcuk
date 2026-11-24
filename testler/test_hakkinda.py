@@ -26,7 +26,7 @@ _app = QApplication.instance() or QApplication([])
 
 class HakkindaTesti(unittest.TestCase):
     def test_sabitler(self):
-        self.assertEqual(__version__, "1.5")
+        self.assertEqual(__version__, "1.5.1")
         self.assertEqual(PAKET_ADI, "Eagle Office")
         self.assertEqual(ILETISIM_EPOSTA, "ataeyvaz@gmail.com")
         self.assertEqual(DEVELOPERS, "Developed By Usta ve Ata")
@@ -77,7 +77,7 @@ class HakkindaTesti(unittest.TestCase):
         iss = (KOK / "kurulum" / "sozcuk.iss").read_text(encoding="utf-8-sig")
         self.assertIn('#define AppPublisher "Eagle Office"', iss)
         self.assertIn(f'#define AppContact "mailto:{ILETISIM_EPOSTA}"', iss)
-        self.assertIn('#define AppVersion "1.5"', iss)
+        self.assertIn('#define AppVersion "1.5.1"', iss)
         self.assertRegex(iss, r"AppContact=\{#AppContact\}")
         self.assertIn("**Eagle Office** paketi", (KOK / "README.md").read_text(encoding="utf-8"))
 

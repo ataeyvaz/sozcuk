@@ -3,7 +3,7 @@
 import sys
 from pathlib import Path
 
-__version__ = "1.5"
+__version__ = "1.5.1"
 DEVELOPERS = "Developed By Usta ve Ata"
 APP_NAME = "Sözcük"
 PAKET_ADI = "Eagle Office"  # ürün ailesinin ortak adı (Sözcük ve Tabcel bu paketin parçasıdır)

@@ -600,3 +600,12 @@ Format:
 - **Karar (kullanıcı: 'paralı satmayacağım, koda göre uygun lisansı seç'):** Sözcük kodu **AGPL-3.0** (`LICENSE` eklendi, README'ye Lisans bölümü). Gerekçe: tüm bağımlılıklar (PySide6 LGPL, python-docx/pdfminer.six/comtypes/CTranslate2/ONNX Runtime/faster-whisper MIT, olefile BSD, SentencePiece Apache-2.0, libsndfile LGPL-2.1) AGPL-3.0 ile uyumlu; EaglePDF ve Eagle Office deposuyla aynı lisans; kapalı çatal/ticari yeniden satışı önler. Yalnızca belge eklendi: koda, `.spec` ve `.iss` dosyalarına DOKUNULMADI.
 - **Ses modeli ayrı:** `sozcuk/sesler/ata.onnx` (+ .json) kod lisansı kapsamında değil, **CC BY-NC-SA 4.0** (dfki temel modelinden türediği için; ticari kullanıma kapalı). Ücretsiz dağıtımla çelişmez.
 - **Sonra çözülecek:** AGPL, ikili dosya dağıtırken lisans metni ve kaynak erişimini ister → kurulum paketine (Eagle Office `eagle-office.iss`) Sözcük ve Tabcel `LICENSE` dosyalarını koymak (EaglePDF paketi LICENSE + UCUNCU_TARAF_LISANSLAR'ı zaten taşır); Hakkında penceresine 'Lisans: AGPL-3.0' satırı eklenebilir. Paketleme dosyalarına dokunmak istenmediği için bu turda yapılmadı.
+
+## [2026-11-21] — Not: Eagle köprüsü (uygulamalar arası çağırma) önerisi
+- Kullanıcı isteği: Eagle Office uygulamaları arasında içerik aktarma/taşıma/düzenleme için çağırma ("EagleViewer'da Düzenle", "Sözcük'e Gönder", "PDF'i EaglePDF'te aç", ortak Ctrl+Shift+P komut çubuğu). **Henüz başlanmadı** ("daha sonra başlarız"). Tam öneri, mimari ve sıra (K1–K5): `eagle-office/surec.md` §8. Bu uygulamadaki kısım o plana göre yapılacak.
+
+## [2026-11-24] — 1.5.1: `--pdf-yap` (pencere açmadan PDF; EaglePDF Word → PDF bunu çağırır)
+- `Sozcuk.exe --pdf-yap <kaynak> <hedef.pdf>`: `sozcuk/pdf_cevir.py`. Çıktı "PDF Olarak Dışa Aktar" ile aynı (`MainWindow.write_pdf`, dışa aktarma da artık bunu kullanıyor). Pencere gösterilmez, ileti kutuları susturulur, "son klasör" ayarı geri yüklenir, kurtarma dosyası silinir. Eski biçimler (.doc vb., Word/LibreOffice gerektirir) ve PDF bu yolla çevrilmez. Çıkış kodları: 0/2/3/4(parolalı)/6.
+- Neden: Eagle Office'te Microsoft Office/LibreOffice istenmiyor (kullanıcı, 2026-11-24); EaglePDF artık Sözcük'ü çağırıyor.
+- **Karar (2026-11-24, kullanıcı):** Sözcük'ün kendi `converters.py` Word/LibreOffice yolu (eski biçimleri açma/.doc-.rtf kaydetme) **şimdilik kalıyor**.
+- Test: `testler/test_pdf_cevir.py` (3). Bilinen: `test_hakkinda.test_kurulum_betigi_ve_readme` bu değişiklikten önce de kırık (README'de "**Eagle Office** paketi" metni yok).

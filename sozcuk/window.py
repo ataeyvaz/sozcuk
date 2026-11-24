@@ -1408,13 +1408,9 @@ class MainWindow(HizliErisim, QMainWindow):
         path = Path(path)
         if path.suffix.lower() != ".pdf":
             path = path.with_name(path.name + ".pdf")
-        printer = QPrinter(QPrinter.HighResolution)
-        printer.setOutputFormat(QPrinter.PdfFormat)
-        printer.setOutputFileName(str(path))
-        self._prepare_printer(printer)
         QApplication.setOverrideCursor(Qt.WaitCursor)
         try:
-            self.editor.print_document(printer)
+            self.write_pdf(path)
         finally:
             QApplication.restoreOverrideCursor()
         if not path.exists():
@@ -1424,6 +1420,14 @@ class MainWindow(HizliErisim, QMainWindow):
             f"“{path.name}” olarak dışa aktarıldı.",
             [("Aç", lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(path))))],
         )
+
+    def write_pdf(self, path):
+        """Belgeyi gerçek kâğıt ölçüleriyle PDF olarak yazar (soru sormaz; dışa aktarma ve --pdf-yap kullanır)."""
+        printer = QPrinter(QPrinter.HighResolution)
+        printer.setOutputFormat(QPrinter.PdfFormat)
+        printer.setOutputFileName(str(path))
+        self._prepare_printer(printer)
+        self.editor.print_document(printer)
 
     def export_jpeg(self):
         total = self.editor.page_total()
