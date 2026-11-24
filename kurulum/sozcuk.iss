@@ -7,7 +7,7 @@
 ; Adresler ve boyutlar Argos paket dizininden alındı (https://github.com/argosopentech/argospm-index).
 
 #define AppName "Sözcük"
-#define AppVersion "1.5.1"
+#define AppVersion "1.6"
 #define AppPublisher "Eagle Office"
 #define AppContact "mailto:ataeyvaz@gmail.com"
 #define AppExe "Sozcuk.exe"

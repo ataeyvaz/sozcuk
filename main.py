@@ -19,6 +19,8 @@ def main():
     fonts.load_saved_fonts()
 
     window = MainWindow()
+    from sozcuk import kopru_baglanti
+    kopru_baglanti.kur(window)  # Eagle köprüsü: EagleViewer/Tabcel'den içerik al, Ctrl+Shift+P komut çubuğu
     window.show()
     if len(sys.argv) > 1:
         window.open_document(sys.argv[1])

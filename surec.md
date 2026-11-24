@@ -609,3 +609,9 @@ Format:
 - Neden: Eagle Office'te Microsoft Office/LibreOffice istenmiyor (kullanıcı, 2026-11-24); EaglePDF artık Sözcük'ü çağırıyor.
 - **Karar (2026-11-24, kullanıcı):** Sözcük'ün kendi `converters.py` Word/LibreOffice yolu (eski biçimleri açma/.doc-.rtf kaydetme) **şimdilik kalıyor**.
 - Test: `testler/test_pdf_cevir.py` (3). Bilinen: `test_hakkinda.test_kurulum_betigi_ve_readme` bu değişiklikten önce de kırık (README'de "**Eagle Office** paketi" metni yok).
+
+## [2026-11-24] — 1.6: Eagle köprüsü (K2–K5)
+- Ortak modül `eagle_kopru.py` (tek kaynak `eagle-office/kopru/eagle_kopru.py`; **kopyada değişiklik yapma**, `python eagle-office\kopru\esitle.py` ile eşitle, `--denetle` farkı yakalar).
+- `sozcuk/kopru_baglanti.py`: `main.py` → `kur(window)`: köprü sunucusu (`ekle`+`resim` → `editor.insert_image`; `ekle`+`html` → yeni `editor.insert_html` (yapıştırmadaki gibi `tables.style_pasted_tables`, TEK geri al); `ac`) + Ctrl+Shift+P. Dosya menüsü: **PDF Olarak EaglePDF'te Aç** (`write_pdf` → köprü geçici klasörü → EaglePDF).
+- `--pdf-yap` sürecinde köprü kurulmaz.
+- Testler: `testler/test_kopru.py` (5). Yardım: *Eagle Office Uygulamalarıyla Birlikte Çalışma*.

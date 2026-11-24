@@ -887,6 +887,7 @@ Tanıma bir kelimeyi sürekli yanlış yazıyorsa (ör. "diktek" yerine "tiktik"
 
 | İşlem | Kısayol |
 |---|---|
+| Komut çubuğu (tüm komutlar, Eagle Office'e gönderme) | `Ctrl+Shift+P` |
 | Sesle yaz (başlat/durdur) | `Ctrl+Shift+M` |
 | Sesli oku (başlat/durdur) | `Ctrl+Alt+Space` |
 | Tabloda sonraki / önceki hücre | `Tab` / `Shift+Tab` |
@@ -895,6 +896,18 @@ Tanıma bir kelimeyi sürekli yanlış yazıyorsa (ör. "diktek" yerine "tiktik"
 | Resim kırpmayı uygula / vazgeç | `Enter` / `Esc` |
 | Yakınlaştır / uzaklaştır | `Ctrl` + fare tekerleği |
 | Şeridi daralt / aç | `Ctrl+F1` |
+
+<!-- konu: eagle-office | Eagle Office Uygulamalarıyla Birlikte Çalışma | link -->
+# Eagle Office Uygulamalarıyla Birlikte Çalışma
+
+Sözcük, Eagle Office paketindeki diğer uygulamalarla birlikte çalışır. Her şey bu bilgisayarda olur; hiçbir şey ağa gönderilmez.
+
+- **Tabcel'den tablo:** Tabcel'de bir aralık seçip *Dosya → Eagle Office → Seçimi Sözcük'e Gönder* deyin; tablo biçimiyle belgenin **imleç konumuna** eklenir. Sözcük kapalıysa açılır.
+- **EagleViewer'dan / EaglePDF'ten resim:** EagleViewer'da *Gönder → Sözcük'e Gönder*, EaglePDF'te *Sayfa → Sayfayı Resim Olarak Gönder → Sözcük'e Gönder*; resim imleç konumuna eklenir.
+- Gelen her içerik **Geri Al** (`Ctrl+Z`) ile tek adımda kaldırılır.
+- **Dosya → PDF Olarak EaglePDF'te Aç:** belge PDF yapılıp (PDF Olarak Dışa Aktar ile aynı) EaglePDF'te açılır. Kalıcı kopya için EaglePDF'te Farklı Kaydet'i kullanın.
+- EaglePDF'teki *Word → PDF* dönüştürmesi Sözcük'ü kullanır: çıktı burada PDF'e aktardığınızla aynıdır.
+- **Komut Çubuğu** (`Ctrl+Shift+P`): bir iki harf yazıp herhangi bir komutu çalıştırın.
 
 <!-- konu: gizlilik | Gizlilik ve Sorun Giderme | info -->
 # Gizlilik ve Sorun Giderme

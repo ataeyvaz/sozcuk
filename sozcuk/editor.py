@@ -1244,6 +1244,23 @@ class Editor(QGraphicsView):
             cursor.endEditBlock()
         self.setTextCursor(cursor)
 
+    def insert_html(self, html):
+        """HTML'yi (ör. Tabcel'den gelen tablo) imlece ekler; yapıştırmadaki gibi tablolar Sözcük biçimine getirilir.
+        TEK geri al adımı."""
+        cursor = self.textCursor()
+        doc = self.document()
+        cursor.beginEditBlock()
+        start = cursor.selectionStart()
+        cursor.insertFragment(QTextDocumentFragment.fromHtml(html, doc))
+        end = cursor.position()
+        cursor.endEditBlock()
+        cursor.joinPreviousEditBlock()
+        tables.style_pasted_tables(doc, start, end)
+        cursor.endEditBlock()
+        self.setTextCursor(cursor)
+        self.ensure_cursor_visible()
+        return end > start
+
     # --- görseller -----------------------------------------------------------
 
     def insert_image(self, image, cursor=None):

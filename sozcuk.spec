@@ -45,7 +45,7 @@ hiddenimports = ["comtypes", "comtypes.client", "olefile", "docx", "pdfminer", "
 excludes = ["tkinter", "matplotlib", "torch", "torchaudio", "torchvision", "stanza", "spacy", "thinc", "blis",
             "argostranslate", "minisbd", "av", "sympy", "networkx", "emoji",
             "PySide6.QtQuick", "PySide6.QtQml", "PySide6.Qt3DCore", "PySide6.QtWebEngineCore", "PySide6.QtCharts",
-            "PySide6.QtDataVisualization", "PySide6.QtMultimedia", "PySide6.QtNetwork", "PySide6.QtPdf",
+            "PySide6.QtDataVisualization", "PySide6.QtMultimedia", "PySide6.QtPdf",
             "PySide6.QtOpenGL"]
 
 analysis = Analysis(
@@ -61,8 +61,9 @@ analysis = Analysis(
 
 # Qt eklentileri ve DLL'lerinden kullanılmayanlar (sanal klavye → QML/Quick'i sürüklüyor; yazılım OpenGL 20 MB;
 # arayüz Qt çevirilerini yüklemiyor)
+# Qt6Network TUTULUR: Eagle köprüsü yerel kanal (QLocalServer/QLocalSocket) kullanır (2026-11-24)
 UNUSED_QT = ("opengl32sw.dll", "qtvirtualkeyboardplugin", "qt6virtualkeyboard", "qt6quick", "qt6qml",
-             "qt6pdf", "qpdf.dll", "qt6network", "qtnetwork.pyd", "plugins/networkinformation", "plugins/tls",
+             "qt6pdf", "qpdf.dll", "plugins/networkinformation", "plugins/tls",
              "qdirect2d.dll", "qt6opengl.dll")
 
 

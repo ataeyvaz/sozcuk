@@ -690,6 +690,7 @@ class MainWindow(HizliErisim, QMainWindow):
         self.file_menu = QMenu(self)
         self.file_menu.aboutToShow.connect(lambda: self._update_cloud_actions())
         self.file_menu.aboutToShow.connect(lambda: self.act_remove_password.setEnabled(self.password is not None))
+        self.file_menu.aboutToShow.connect(self._eagle_eylemlerini_guncelle)
         m = self.file_menu
         entries = [
             ("new", "Yeni", QKeySequence.New, self.new_document),
@@ -700,6 +701,7 @@ class MainWindow(HizliErisim, QMainWindow):
             (None, "Farklı Kaydet…", "F12", self.save_as),
             "cloud_save",
             ("pdf", "PDF Olarak Dışa Aktar…", None, self.export_pdf),
+            ("pdf", "PDF Olarak EaglePDF'te Aç", None, self._pdf_eaglepdf_ac),
             ("image", "JPEG Olarak Kaydet…", None, self.export_jpeg),
             None,
             ("mic", "Ses Dosyasından Yazıya Dök…", None, self.transcribe_from_file),
@@ -738,6 +740,8 @@ class MainWindow(HizliErisim, QMainWindow):
             self.addAction(action)
             if slot == self.remove_password:
                 self.act_remove_password = action
+            if slot == self._pdf_eaglepdf_ac:
+                self.act_eaglepdf = action
 
     def _update_cloud_actions(self):
         available = {f.provider for f in cloud.cloud_folders(refresh=True)}
@@ -1420,6 +1424,14 @@ class MainWindow(HizliErisim, QMainWindow):
             f"“{path.name}” olarak dışa aktarıldı.",
             [("Aç", lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(path))))],
         )
+
+    def _pdf_eaglepdf_ac(self):
+        from . import kopru_baglanti   # Eagle köprüsü (K3)
+        kopru_baglanti.pdf_eaglepdf_ac(self)
+
+    def _eagle_eylemlerini_guncelle(self):
+        from . import eagle_kopru
+        self.act_eaglepdf.setEnabled(eagle_kopru.kurulu_mu(eagle_kopru.EAGLEPDF))
 
     def write_pdf(self, path):
         """Belgeyi gerçek kâğıt ölçüleriyle PDF olarak yazar (soru sormaz; dışa aktarma ve --pdf-yap kullanır)."""
