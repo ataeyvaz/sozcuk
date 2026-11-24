@@ -902,7 +902,7 @@ Tanıma bir kelimeyi sürekli yanlış yazıyorsa (ör. "diktek" yerine "tiktik"
 
 Sözcük, Eagle Office paketindeki diğer uygulamalarla birlikte çalışır. Her şey bu bilgisayarda olur; hiçbir şey ağa gönderilmez.
 
-- **Tabcel'den tablo:** Tabcel'de bir aralık seçip *Dosya → Eagle Office → Seçimi Sözcük'e Gönder* deyin; tablo biçimiyle belgenin **imleç konumuna** eklenir. Sözcük kapalıysa açılır.
+- **Tabcel'den tablo:** Tabcel'de bir aralık seçip *Dosya → Seçimi Sözcük'e Gönder (tablo)* deyin; tablo biçimiyle belgenin **imleç konumuna** eklenir. Sözcük kapalıysa açılır.
 - **EagleViewer'dan / EaglePDF'ten resim:** EagleViewer'da *Gönder → Sözcük'e Gönder*, EaglePDF'te *Sayfa → Sayfayı Resim Olarak Gönder → Sözcük'e Gönder*; resim imleç konumuna eklenir.
 - Gelen her içerik **Geri Al** (`Ctrl+Z`) ile tek adımda kaldırılır.
 - **Dosya → PDF Olarak EaglePDF'te Aç:** belge PDF yapılıp (PDF Olarak Dışa Aktar ile aynı) EaglePDF'te açılır. Kalıcı kopya için EaglePDF'te Farklı Kaydet'i kullanın.
